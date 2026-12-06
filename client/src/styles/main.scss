@@ -1,0 +1,42 @@
+@use 'themes';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    margin: 0;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  img { max-width: 100%; display: block; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1240px] px-5; }
+  .card { @apply overflow-hidden rounded-card border border-line bg-surface; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-transparent px-[18px] py-2.5 text-[13px] font-bold transition;
+    &:hover:not(:disabled) { @apply -translate-y-px opacity-90; }
+  }
+  .btn-accent { @apply bg-accent text-accent-contrast; }
+  .btn-outline { @apply border-line bg-surface text-fg; }
+  .btn-pill { @apply rounded-full px-3.5 py-[7px]; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+
+  .input { @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-[13px] text-fg outline-none placeholder:text-muted focus:border-accent; }
+
+  .nav-link { @apply rounded-full px-3.5 py-[7px] text-[13px] font-medium text-fg2 transition hover:bg-surface hover:text-fg; }
+  .nav-link.active { @apply bg-accent font-bold text-accent-contrast; }
+
+  .data-table {
+    @apply w-full border-collapse text-[13px];
+    th, td { @apply border-b border-line px-4 py-3 text-left; }
+    th { @apply bg-bg2 text-[11px] uppercase text-muted; }
+  }
+
+  .chip { @apply inline-block rounded-full border border-line bg-bg px-3 py-[5px] text-[11px] font-bold uppercase tracking-wide text-gold; }
+}

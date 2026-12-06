@@ -1,0 +1,39 @@
+// Theme tokens. Light is the :root base; `.dark` on <html> (Tailwind darkMode: 'class') swaps to dark.
+@mixin light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --surface: #f4f4f5;
+  --border-color: #e4e4e7;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #18181b;
+  --accent-contrast: #ffffff;
+  --success: #059669;
+  --danger: #dc2626;
+}
+
+@mixin dark {
+  --bg-primary: #0a0a0b;
+  --bg-secondary: #121215;
+  --surface: #18181c;
+  --border-color: #27272e;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #f59e0b;
+  --accent-contrast: #09090b;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+:root {
+  @include light;
+  --radius: 16px;
+  color-scheme: light;
+}
+
+.dark {
+  @include dark;
+  color-scheme: dark;
+}
