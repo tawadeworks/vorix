@@ -40,11 +40,11 @@ PORT=5000
 MONGODB_URI=
 JWT_SECRET=$(openssl rand -hex 32)
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=
+ADMIN_PASSWORD=admin1234
 CLIENT_ORIGIN=
 ENV
   chmod 600 /etc/vorix.env
-  echo "Fill in MONGODB_URI and ADMIN_PASSWORD in /etc/vorix.env, then run: sudo bash $APP_DIR/deploy/update.sh"
+  echo "Fill in MONGODB_URI (and CLIENT_ORIGIN) in /etc/vorix.env, then run: sudo bash $APP_DIR/deploy/update.sh"
 fi
 
 cp $APP_DIR/deploy/vorix.service /etc/systemd/system/vorix.service
