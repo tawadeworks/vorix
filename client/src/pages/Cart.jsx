@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api, inr } from '../lib/api.js';
+import { api, inr, asset } from '../lib/api.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -77,7 +77,7 @@ export default function Cart() {
         <div>
           {items.map((it, idx) => (
             <div key={it.productId + it.size} className="card mb-3 flex items-center gap-3.5 p-3.5">
-              <img src={it.img} alt="" className="h-[72px] w-[72px] rounded-[10px] object-cover" />
+              <img src={asset(it.img)} alt="" className="h-[72px] w-[72px] rounded-[10px] object-cover" />
               <div className="flex-1">
                 <strong>{it.name}</strong>
                 <div className="text-xs text-fg2">Size: {it.size}</div>

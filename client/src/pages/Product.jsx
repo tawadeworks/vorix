@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, inr, pctOff } from '../lib/api.js';
+import { api, inr, pctOff, asset } from '../lib/api.js';
 import { useCart } from '../context/CartContext.jsx';
 import SizeGuide from '../components/SizeGuide.jsx';
 import Stars from '../components/Stars.jsx';
@@ -31,7 +31,7 @@ export default function Product() {
     <>
       <Link to="/shop" className="mb-4 inline-block text-[13px] text-fg2">← Back to All T-Shirts</Link>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="card"><div className="aspect-square bg-bg2"><img src={p.img} alt={p.name} className="h-full w-full object-cover" /></div></div>
+        <div className="card"><div className="aspect-square bg-bg2"><img src={asset(p.img)} alt={p.name} className="h-full w-full object-cover" /></div></div>
         <div className="flex flex-col gap-4">
           <div className="text-xs font-bold uppercase text-gold">{p.fit} Fit • {p.gsm} GSM</div>
           <h1 className="m-0 text-[28px] font-black">{p.name}</h1>

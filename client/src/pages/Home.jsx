@@ -1,3 +1,4 @@
+import { asset } from '../lib/api.js';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard.jsx';
 import useProducts from '../components/useProducts.js';
@@ -20,7 +21,7 @@ export default function Home() {
             <Link to="/shop?fit=Oversized" className="btn btn-outline">View 240 GSM Oversized</Link>
           </div>
         </div>
-        <img src="/images/hero.png" alt="Indian male model in oversized t-shirt" className="h-[300px] w-full object-cover object-top md:h-[440px]" />
+        <img src={asset('/images/hero.png')} alt="Indian male model in oversized t-shirt" className="h-[300px] w-full object-cover object-top md:h-[440px]" />
       </section>
 
       <section>

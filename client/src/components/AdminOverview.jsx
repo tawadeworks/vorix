@@ -1,4 +1,4 @@
-import { inr } from '../lib/api.js';
+import { inr, asset } from '../lib/api.js';
 
 const delta = (now, prev) => {
   if (!prev) return now ? { t: 'New', up: true } : null;
@@ -73,7 +73,7 @@ export default function AdminOverview({ s }) {
           <div className="space-y-3">
             {s.topProducts.map((p) => (
               <div key={p.name} className="flex items-center gap-3 text-[13px]">
-                <img src={p.img} alt="" className="h-10 w-10 rounded-lg object-cover" />
+                <img src={asset(p.img)} alt="" className="h-10 w-10 rounded-lg object-cover" />
                 <div className="flex-1"><div className="font-semibold">{p.name}</div><div className="text-xs text-muted">{p.units} sold</div></div>
                 <strong>{inr(p.revenue)}</strong>
               </div>
@@ -87,7 +87,7 @@ export default function AdminOverview({ s }) {
           <div className="space-y-3">
             {s.lowStock.map((p) => (
               <div key={p._id} className="flex items-center gap-3 text-[13px]">
-                <img src={p.img} alt="" className="h-10 w-10 rounded-lg object-cover" />
+                <img src={asset(p.img)} alt="" className="h-10 w-10 rounded-lg object-cover" />
                 <div className="flex-1 font-semibold">{p.name}</div>
                 <strong className={p.stock === 0 ? 'text-danger' : 'text-gold'}>{p.stock === 0 ? 'Sold out' : `${p.stock} left`}</strong>
               </div>

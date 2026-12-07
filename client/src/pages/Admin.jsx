@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api, inr, fmtDate } from '../lib/api.js';
+import { api, inr, fmtDate, asset } from '../lib/api.js';
 import PasswordInput from '../components/PasswordInput.jsx';
 import AdminOverview from '../components/AdminOverview.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
@@ -127,7 +127,7 @@ export default function Admin() {
               <tbody>
                 {prods.map((p) => (
                   <tr key={p._id}>
-                    <td><div className="flex items-center gap-3"><img src={p.img} alt="" className="h-10 w-10 rounded-lg object-cover" /><strong>{p.name}</strong></div></td>
+                    <td><div className="flex items-center gap-3"><img src={asset(p.img)} alt="" className="h-10 w-10 rounded-lg object-cover" /><strong>{p.name}</strong></div></td>
                     <td>{p.fit} • {p.gsm} GSM</td>
                     <td>{inr(p.price)} <span className="text-xs text-muted line-through">{inr(p.mrp)}</span></td>
                     <td>

@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { inr, pctOff } from '../lib/api.js';
+import { inr, pctOff, asset } from '../lib/api.js';
 import Stars from './Stars.jsx';
 
 export default function ProductCard({ p }) {
@@ -20,7 +20,7 @@ export default function ProductCard({ p }) {
   return (
     <div className="card group">
       <Link to={`/product/${p._id}`} className="relative block aspect-square overflow-hidden bg-bg2">
-        <img src={p.img} alt={p.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+        <img src={asset(p.img)} alt={p.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
         <span className="absolute left-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-extrabold uppercase text-white">{p.badge}</span>
         <span className="absolute bottom-3 left-3 rounded-md bg-black/70 px-2 py-[3px] text-[10px] font-bold text-amber-300">{p.gsm} GSM • {p.fit}</span>
         {p.stock === 0 && <span className="absolute right-3 top-3 rounded-full bg-danger px-2.5 py-1 text-[10px] font-extrabold uppercase text-white">Sold out</span>}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, inr, fmtDate } from '../lib/api.js';
+import { api, inr, fmtDate, asset } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -134,7 +134,7 @@ export default function Profile() {
               <div className="mt-3 flex flex-col gap-2">
                 {o.items.map((i) => (
                   <div key={i._id} className="flex items-center gap-3 text-[13px]">
-                    <img src={i.img} alt="" className="h-11 w-11 rounded-lg object-cover" />
+                    <img src={asset(i.img)} alt="" className="h-11 w-11 rounded-lg object-cover" />
                     <div className="flex-1"><Link to={`/product/${i.product}`} className="font-semibold">{i.name}</Link><div className="text-xs text-fg2">Size {i.size} × {i.qty} • {inr(i.price)}</div></div>
                     {o.status === 'Delivered' && <Link to={`/product/${i.product}#reviews`} className="btn btn-outline btn-sm">★ Rate &amp; review</Link>}
                   </div>

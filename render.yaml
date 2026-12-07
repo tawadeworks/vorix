@@ -1,0 +1,26 @@
+# Render Blueprint: the Vorix API (Express + MongoDB Atlas) on a free web service.
+# The storefront itself is built and hosted on GitHub Pages (.github/workflows/pages.yml).
+services:
+  - type: web
+    name: vorix-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --prefix server
+    startCommand: node server/src/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        value: https://tawadeworks.github.io
+      - key: ADMIN_USERNAME
+        value: admin
+      # Render generates these; read them in the dashboard (Environment tab).
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      # Paste your Atlas connection string in the Render dashboard (never in git).
+      - key: MONGODB_URI
+        sync: false

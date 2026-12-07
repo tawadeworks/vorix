@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import auth from './routes/auth.js';
@@ -58,9 +59,10 @@ app.use('/api/contact', wrap(contact));
 
 app.use('/api', (req, res) => res.status(404).json({ message: 'Not found.' }));
 
-// In production the API also serves the built React app (single server, single URL).
-if (isProd) {
-  const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+// In production the API also serves the built React app (single server, single URL),
+// when it was built alongside it. On Render only the API runs; the site is on GitHub Pages.
+const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+if (isProd && fs.existsSync(path.join(dist, 'index.html'))) {
   app.use('/assets', express.static(path.join(dist, 'assets'), { maxAge: '1y', immutable: true }));
   app.use(express.static(dist, { maxAge: '1h' }));
   app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')));
