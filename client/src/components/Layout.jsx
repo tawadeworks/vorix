@@ -25,7 +25,7 @@ export default function Layout() {
         <div className="container-x flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 text-lg font-black">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent font-black text-accent-contrast">V</span>
-            <span>VORIX<span className="text-gold">.</span></span>
+            VORIX
           </Link>
           <nav className="hidden flex-wrap items-center gap-1.5 sm:flex">
             <NavLink to="/" end className={link}>Home</NavLink>
